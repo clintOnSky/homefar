@@ -178,3 +178,5 @@ With a phone's token (More › Settings › Shortcuts), any HTTPS client can cal
 `https://<mac>:8781/api/action?a=lock|sleep|displaysleep|wake|unlock|status` with header
 `Authorization: Bearer <token>`. Files can be POSTed to `/api/upload?name=<file>` (saved to ~/Downloads/Reach).
 
+## Copyright
+Copyright © 2026 clintOnSky. All rights reserved.
