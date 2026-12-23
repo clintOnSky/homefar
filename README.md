@@ -1,8 +1,10 @@
-# Reach
+# Homefar
+
+*Formerly Reach. Same app, same pairing.*
 
 See and control this Mac from your iPhone or Android phone, or use an Android TV / Google TV as its screen and
-remote, on the same Wi‑Fi (or anywhere, with Tailscale). Reach is a menu-bar app on the Mac; the phone side is a web
-app it serves, which you add to your home screen, and TVs use the small Reach TV app (see
+remote, on the same Wi‑Fi (or anywhere, with Tailscale). Homefar is a menu-bar app on the Mac; the phone side is a web
+app it serves, which you add to your home screen, and TVs use the small Homefar app (see
 [Android TV as a monitor](#android-tv-as-a-monitor)).
 
 What you can do: watch and control the Mac's screen with touch, a trackpad or a TV remote; type and dictate into it;
@@ -11,36 +13,36 @@ files and screenshots; lock, unlock and sleep the Mac; use the phone as the Mac'
 
 Install it on the Mac with [Homebrew](https://brew.sh):
 
-    brew install --cask clintonsky/tap/reach
+    brew install --cask clintonsky/tap/homefar
 
-or download `Reach.dmg` from [Releases](https://github.com/clintOnSky/reach/releases). Reach is free. Found a bug or
-have an idea? [Open an issue](https://github.com/clintOnSky/reach/issues).
+or download `Homefar.dmg` from [Releases](https://github.com/clintOnSky/homefar/releases). Homefar is free. Found a bug or
+have an idea? [Open an issue](https://github.com/clintOnSky/homefar/issues).
 
 ## Install on a Mac
 Needs macOS 14 (Sonoma) or newer, on an Apple silicon or Intel Mac (Intel from 1.5.1).
-1. Run `brew install --cask clintonsky/tap/reach`, or download `Reach.dmg` from the latest release, open it and drag
-   Reach into Applications. To update later: `brew upgrade --cask reach`, or install the new `Reach.dmg` over the old one.
-2. Open Reach. From 1.5.2 Reach is notarized by Apple, so it opens like any other app; macOS may ask once whether
+1. Run `brew install --cask clintonsky/tap/homefar`, or download `Homefar.dmg` from the latest release, open it and drag
+   Homefar into Applications. To update later: `brew upgrade --cask homefar`, or install the new `Homefar.dmg` over the old one.
+2. Open Homefar. From 1.5.2 Homefar is notarized by Apple, so it opens like any other app; macOS may ask once whether
    to open an app downloaded from the internet. (1.5.1 and older weren't: macOS said it couldn't verify them, and
    they needed **Open Anyway** in System Settings › Privacy & Security.)
-3. A Reach window opens. Reach then lives in the menu bar as a phone icon. On a MacBook with a full menu bar the
-   icon can hide behind the notch: open Reach again from Applications (or Spotlight) and its window comes back.
+3. A Homefar window opens. Homefar then lives in the menu bar as a house icon. On a MacBook with a full menu bar the
+   icon can hide behind the notch: open Homefar again from Applications (or Spotlight) and its window comes back.
 
-**Reach doesn't open, and macOS says it's in use when you bin it?** That was seen with 1.5.1 and older, which
-weren't notarized: macOS held Reach at its security check (0 MB in Activity Monitor). Quit Reach in Activity
+**Homefar doesn't open, and macOS says it's in use when you bin it?** That was seen with 1.5.1 and older, which
+weren't notarized: macOS held Homefar at its security check (0 MB in Activity Monitor). Quit Homefar in Activity
 Monitor (select it, click ⊗, Force Quit), then install the latest version. If an old copy still won't open, this
 tells macOS you trust it, then opens it:
 
-    xattr -dr com.apple.quarantine /Applications/Reach.app && open /Applications/Reach.app
+    xattr -dr com.apple.quarantine /Applications/Homefar.app && open /Applications/Homefar.app
 
 ## First run on the Mac
 Updating from 1.5.1 or older? 1.5.2 is signed with a new certificate, so macOS asks once more for Screen Recording
-and Accessibility (in System Settings, turn Reach off and on again if it's listed but doesn't work).
+and Accessibility (in System Settings, turn Homefar off and on again if it's listed but doesn't work).
 
-Click the phone icon in the menu bar (or open Reach again to get its window), then **Allow** next to Screen Recording and Accessibility.
+Click the house icon in the menu bar (or open Homefar again to get its window), then **Allow** next to Screen Recording and Accessibility.
 
 Optional, also in the menu:
-- **Open Reach when this Mac starts (at login)**: off unless you tick it. If macOS asks you to approve it, turn Reach on under System Settings › General › Login Items (the menu's *Open…* button goes there).
+- **Open Homefar when this Mac starts (at login)**: off unless you tick it. If macOS asks you to approve it, turn Homefar on under System Settings › General › Login Items (the menu's *Open…* button goes there).
 - **Copy from this Mac › Allow…**: on macOS 15.4 and later, the Mac asks before apps read the clipboard. Choose *Always Allow* so the phone can fetch what you copied on the Mac.
 - **Keep the Mac quiet while the device plays it** (macOS 14.2+): mutes the Mac's speakers while its sound plays on the phone or TV. The first time, macOS asks to allow audio capture. Keyboard-sound apps (Klack, Mechvibes, Tickeys) keep playing on the Mac.
 - **Darken other screens with the extra display**: while a phone or TV shows an extra (virtual) display, the Mac's other screens go dark. They light up again as soon as someone touches the Mac's keyboard or mouse, or the phone or TV leaves.
@@ -48,22 +50,22 @@ Optional, also in the menu:
 The Mac advertises itself on the local network as `_reach._tcp`, and scrolling follows the Mac's natural-scrolling setting until you change it on the phone.
 
 ## Set up a phone (once per phone)
-1. Phone and Mac on the same Wi‑Fi. Scan the QR code in Reach's menu (it opens a setup page over plain http).
+1. Phone and Mac on the same Wi‑Fi. Scan the QR code in Homefar's menu (it opens a setup page over plain http).
 2. **iPhone:** tap *Download profile* → Settings › Profile Downloaded › Install. Then Settings › General ›
    About › Certificate Trust Settings → turn on *Reach Local CA*.
    **Android:** tap *Download certificate* → Settings › Security › Encryption & credentials › Install a
    certificate › CA certificate → pick `reach-ca.crt`.
-3. Back on the setup page, tap **Open Reach**. It pairs with the code automatically.
+3. Back on the setup page, tap **Open Homefar**. It pairs with the code automatically.
 4. Add it to the home screen, so it opens straight from its icon without the browser: More › **Install app** shows
    the steps (or the install prompt, on Android). Safari: Share › Add to Home Screen; Chrome/Brave: ⋮ › Install app.
    If no icon appears on Android, allow the browser to add home-screen shortcuts (Xiaomi and others block it by
    default: Settings › Apps › Brave › Other permissions › Home screen shortcuts). On iPhone, check the App Library.
    The home-screen copy may ask for the 6-digit code once.
 
-**Or, on Android, use the Reach app** instead of the browser: it needs no certificate, and it adds what a browser
+**Or, on Android, use the Homefar app** instead of the browser: it needs no certificate, and it adds what a browser
 can't do (a mouse that moves freely across all the Mac's displays, game controllers, and shortcuts like ⌘A on
-Android 16.1+ and Samsung). Download `Reach-Android.apk` from the [latest release](https://github.com/clintOnSky/reach/releases/latest)
-on the phone, allow the browser to install apps when asked, then open **Reach**, pick your Mac and enter the code.
+Android 16.1+ and Samsung). Download `Homefar.apk` from the [latest release](https://github.com/clintOnSky/homefar/releases/latest)
+on the phone, allow the browser to install apps when asked, then open **Homefar**, pick your Mac and enter the code.
 
 The certificate only lets your phone trust this Mac's own server.
 When a phone or TV pairs, the Mac asks **Allow “iPhone” to control this Mac?** (with the device's name): the code alone isn't enough. The QR code and setup link carry the code after `#`, so it never crosses the network.
@@ -72,29 +74,29 @@ The copy buttons next to the QR code put the setup link or the app link on the M
 ## Android TV as a monitor
 TV mode shows only the Mac's screen, for a TV (or a spare tablet) used as a monitor.
 
-**With the Reach TV app (recommended).** It needs no browser and no certificate on the TV, and it works over Tailscale too.
+**With the Homefar app (recommended).** It needs no browser and no certificate on the TV, and it works over Tailscale too.
 1. On the TV, install **Downloader** (by AFTVnews) from the Play Store. The first time, the TV asks you to let
    Downloader install apps: allow it (Settings › Apps › Security & restrictions › Unknown sources on most TVs).
-2. In Downloader, enter `github.com/clintOnSky/reach/releases/latest/download/Reach-Android.apk` and install it
+2. In Downloader, enter `github.com/clintOnSky/homefar/releases/latest/download/Homefar.apk` and install it
    (the same app as on Android phones).
-3. Open **Reach** from the TV's apps. It lists the Macs running Reach on your Wi-Fi; pick yours (or type its address),
+3. Open **Homefar** from the TV's apps. It lists the Macs running Homefar on your Wi-Fi; pick yours (or type its address),
    then enter the 6-digit code from the Mac's menu bar with the remote, and choose Allow on the Mac.
 
-After that, opening Reach on the TV goes straight to that Mac. Back leaves it (hold Back to go straight to the list of
+After that, opening Homefar on the TV goes straight to that Mac. Back leaves it (hold Back to go straight to the list of
 Macs); hold OK on a Mac in the list to forget it. **Over Tailscale**, install Tailscale on the TV too, signed in to
-the same account, and type the Mac's Tailscale address (100.…) in Reach TV. When a newer Reach TV is out, the list of
+the same account, and type the Mac's Tailscale address (100.…) in Homefar. When a newer Homefar is out, the list of
 Macs says so; install it the same way, over the old one.
 
-The app trusts only your Mac: the first time it connects, it saves your Mac's Reach certificate, and from then on it
+The app trusts only your Mac: the first time it connects, it saves your Mac's Homefar certificate, and from then on it
 refuses any server that certificate didn't sign (and says so if the Mac's certificate ever changes).
 
 **In a browser instead.** Android TV, Google TV and Fire TV turn TV mode on by themselves; anything else can turn it on
 in More › Settings › TV.
 1. Install a browser on the TV (Android TV has none built in), for example TV Bro from the Play Store.
-2. Open the setup page's address on the TV: it's the link Reach's menu copies, typed into the TV's browser. Install
+2. Open the setup page's address on the TV: it's the link Homefar's menu copies, typed into the TV's browser. Install
    the certificate as for Android above (look under the TV's Settings › Security; the place varies by TV). Most
-   TVs have no certificate setting at all; on those, use the Reach TV app.
-3. Open Reach and enter the 6-digit code from the Mac's menu bar with the remote.
+   TVs have no certificate setting at all; on those, use the Homefar app.
+3. Open Homefar and enter the 6-digit code from the Mac's menu bar with the remote.
 
 On the remote: **OK** brings up a bar of controls along the bottom, over the picture: play/pause, rewind and forward,
 previous and next, the Mac's volume, Space, Esc and full screen. The arrows move between them and Back hides the bar
@@ -116,32 +118,32 @@ With the bar hidden, the remote's own play/pause, skip and fast-forward/rewind k
 Mac's arrow keys (in most video players: skip and volume).
 
 ## Away from home (Tailscale)
-With [Tailscale](https://tailscale.com) signed in on the Mac and the phone (same account), Reach works from any network.
-Reach's menu lists a **Tailscale · 100.x.x.x** address. Pick it, then on the phone (while it's still at home) open that setup link,
-tap **Open Reach** and choose Allow on the Mac. That makes a second home‑screen copy that uses the Tailscale address. It works
+With [Tailscale](https://tailscale.com) signed in on the Mac and the phone (same account), Homefar works from any network.
+Homefar's menu lists a **Tailscale · 100.x.x.x** address. Pick it, then on the phone (while it's still at home) open that setup link,
+tap **Open Homefar** and choose Allow on the Mac. That makes a second home‑screen copy that uses the Tailscale address. It works
 on any Wi‑Fi or mobile data as long as Tailscale is on in the phone and the Mac is awake. No certificate step this time:
-the phone already trusts Reach's certificate, which covers the Tailscale address too.
+the phone already trusts Homefar's certificate, which covers the Tailscale address too.
 The Mac itself can't open its own Tailscale address (a Tailscale limitation on macOS), so test it from the phone.
 
-If the network changes (Tailscale connects, Wi‑Fi switches), Reach restarts its server and retries until the ports are free.
+If the network changes (Tailscale connects, Wi‑Fi switches), Homefar restarts its server and retries until the ports are free.
 
 ## Using it
 - **Landscape:** the Mac screen fills one side and the controls sit on the other. The ⇄ button in the top bar swaps sides; the choice is also in More › Settings › Landscape.
-- **Hide the browser's bars (the window-with-arrow button):** takes away the browser's address bar and the phone's status bar but keeps every Reach control, for more room. Tap it again, or use Android's back gesture, to bring them back. iPhone browsers can't do this for a page: add Reach to the Home Screen and open it from there, where it has no browser bars at all (the button hides itself there).
+- **Hide the browser's bars (the window-with-arrow button):** takes away the browser's address bar and the phone's status bar but keeps every Homefar control, for more room. Tap it again, or use Android's back gesture, to bring them back. iPhone browsers can't do this for a page: add Homefar to the Home Screen and open it from there, where it has no browser bars at all (the button hides itself there).
 - **Picture quality (More › Settings):** Auto, the default, follows the network: on slow Wi-Fi the picture gets softer instead of stuttering, and sharper again when the network recovers. Low always uses less data; Normal stays the same whatever the network; Sharp is for good Wi-Fi. The same setting is under Fit / Zoom / Stretch on a TV.
-- **Full screen (⛶):** hides Reach's controls and the browser's bars so only the Mac's screen shows; the screen stays awake. The buttons fade after 3 s and come back on any touch (touches still reach the Mac). In landscape, the fill button removes black bars by cropping the edges. Leave with the button or Android's back gesture. On iPhone, use the home-screen copy to hide Safari's bars.
+- **Full screen (⛶):** hides Homefar's controls and the browser's bars so only the Mac's screen shows; the screen stays awake. The buttons fade after 3 s and come back on any touch (touches still reach the Mac). In landscape, the fill button removes black bars by cropping the edges. Leave with the button or Android's back gesture. On iPhone, use the home-screen copy to hide Safari's bars.
 - **Phone as the Mac's microphone (🎤 in the top bar):** for calls on the Mac while you're away from it. Your voice
-  goes from the phone to **Reach Microphone**, a microphone Reach adds to the Mac. Set it up once: in Reach's menu,
+  goes from the phone to **Homefar Microphone**, a microphone Homefar adds to the Mac. Set it up once: in Homefar's menu,
   next to *Use the phone as this Mac's microphone*, click **Install…**. macOS asks for your password and the Mac's
   sound stops for a second while it adds the microphone. Then tap 🎤 on the phone (it turns red while on). With
   *Use the phone's microphone as this Mac's* ticked (the default), the Mac switches to it while it's on and back to
-  your usual microphone after, so calls pick it up on their own; untick it to choose **Reach Microphone** in each call
+  your usual microphone after, so calls pick it up on their own; untick it to choose **Homefar Microphone** in each call
   app instead. Use headphones if the phone also plays the Mac's sound, so the other person doesn't hear themselves.
   The delay is about a tenth of a second. Remove it any time from the same place in the menu.
-- **Remote (the remote button in the top bar):** for watching on the Mac itself. Reach stops sending the Mac's screen and
+- **Remote (the remote button in the top bar):** for watching on the Mac itself. Homefar stops sending the Mac's screen and
   sound, and the screen area becomes a remote: play/pause, back/forward (← →), previous/next, volume, mute, Esc,
   full screen (⌃⌘F) and Space. The trackpad and keys still work. Use it for the Apple TV app, Netflix/Disney+ in
-  Safari and other protected video: macOS blacks that video out while anything captures the screen, Reach included.
+  Safari and other protected video: macOS blacks that video out while anything captures the screen, Homefar included.
   Tap the button again to see the screen. The phone remembers the choice.
 - **Three- and four-finger gestures:** on the trackpad, and on the screen in either touch mode, three or four fingers
   do what they do on the Mac's own trackpad, as set in System Settings › Trackpad: swipe up for Mission Control,
@@ -151,13 +153,13 @@ If the network changes (Tailscale connects, Wi‑Fi switches), Reach restarts it
   Apple's other apps, and the mouse back and forward buttons elsewhere (Chrome, Brave, Firefox, Edge, VS Code…).
   On an iPad, four and five fingers belong to iPadOS, so use three.
   Some Android phones (Xiaomi, Redmi and POCO among them) keep three- and four-finger touches for their own
-  gestures (screenshots, holding fingers down), so Reach never sees them: a "3 fingers" label that flashes once and
+  gestures (screenshots, holding fingers down), so Homefar never sees them: a "3 fingers" label that flashes once and
   goes, or none at all, means the phone took the touch. Turn those gestures off on the phone (on Xiaomi: Settings ›
   Additional settings › Gesture shortcuts).
 - **Key row:** swipe it sideways to scroll; a key only fires if your finger didn't move. Hold a key to keep it down or to repeat it.
   More › Settings › Choose toolbar keys picks which keys show; drag ☰ to put them in your order. Your own
   shortcuts are in that list too, so one can go first, between the arrows, or anywhere.
-- **Screenshot (More → Windows, or a key you add to the key row):** Reach takes a picture of the screen you're
+- **Screenshot (More → Windows, or a key you add to the key row):** Homefar takes a picture of the screen you're
   viewing and sends it to the phone. Save, share or copy it there, or copy it on the Mac or save it to the Mac's
   screenshot folder (the Desktop unless you picked another in the Screenshot app). For a drag-to-pick area, add
   the "Screenshot area" shortcut (⇧⌘4).
@@ -171,12 +173,12 @@ If the network changes (Tailscale connects, Wi‑Fi switches), Reach restarts it
   drag ☰ to reorder. If the phone disconnects mid-hold, the Mac lets go of the keys.
 - **Type:** **Send** types the text on the Mac and presses Return, so a chat message goes out in one tap (with the box empty, it just presses Return); **Type** only types it, for a document or a search box. The phone keyboard's Return key works like Send. Line breaks inside the text go in as Shift-Return, so they stay new lines in chat apps. A History entry goes back into the box, to send again or change first; × clears the box. The 🎤 button keeps dictating until you tap it again, so it doesn't stop on pauses the way the phone keyboard's mic can. Android asks for microphone access the first time.
 - **Sheets:** drag the handle down to close (sideways in landscape), or tap outside.
-- Reach waits 150 ms before pressing Return after typing, so terminals don't take the text as a paste and add a stray `\`.
+- Homefar waits 150 ms before pressing Return after typing, so terminals don't take the text as a paste and add a stray `\`.
 
 ## Shortcuts / automation
 With a phone's token (More › Settings › Shortcuts), any HTTPS client can call
 `https://<mac>:8781/api/action?a=lock|sleep|displaysleep|wake|unlock|status` with header
-`Authorization: Bearer <token>`. Files can be POSTed to `/api/upload?name=<file>` (saved to ~/Downloads/Reach).
+`Authorization: Bearer <token>`. Files can be POSTed to `/api/upload?name=<file>` (saved to ~/Downloads/Homefar).
 
 ## Copyright
 Copyright © 2026 clintOnSky. All rights reserved.
